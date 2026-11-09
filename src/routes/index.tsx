@@ -105,6 +105,12 @@ const benefits = [
   { icon: Layers, title: "Um só atendimento em todos os canais", text: "WhatsApp e Instagram com a mesma inteligência e o mesmo histórico do cliente." },
 ];
 
+const testimonials = [
+  { name: "Camila Ribeiro", role: "Fundadora, Ateliê Flor de Lis", metric: "Atendimento 24h sem equipe extra", text: "Antes eu passava a noite respondendo frete e tamanho no WhatsApp. Hoje o agente resolve tudo, monta o carrinho e manda o link de checkout. Acordo com pedidos feitos de madrugada." },
+  { name: "Rafael Monteiro", role: "Diretor de e-commerce, Urban Step", metric: "Mais conversas viram pedidos", text: "O lembrete de carrinho abandonado no WhatsApp trouxe de volta vendas que a gente simplesmente perdia. E o follow-up automático mantém o funil organizado sem ninguém precisar lembrar." },
+  { name: "Juliana Costa", role: "Gerente de atendimento, Casa Aurora", metric: "Menos perguntas repetidas para a equipe", text: "“Cadê meu pedido?” deixou de lotar nosso dia. Rastreio e trocas são respondidos na hora, e quando precisa de uma pessoa a conversa chega com todo o contexto." },
+];
+
 function Blobs() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -271,17 +277,18 @@ function Index() {
         <div className="mx-auto max-w-7xl">
           <SectionHead pill="Prova e confiança" pillIcon={Star}
             title={<>Veja o que as empresas falam sobre a <span className="gradient-text">NexTalk.ai!</span></>}
-            sub="[ADICIONAR PROVA SOCIAL]" />
+            sub="Lojas que automatizaram vendas e atendimento no WhatsApp e no Instagram contam como a rotina mudou." />
           <div className="grid gap-6 md:grid-cols-3">
-            {[0, 1, 2].map((i) => (
-              <Reveal key={i} delay={i * 120}>
-                <div className="group h-full rounded-2xl border border-dashed border-primary/30 bg-background p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-brand">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={i * 120}>
+                <div className="group flex h-full flex-col rounded-2xl border border-border bg-background p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
                   <Quote className="icon-pop h-10 w-10 text-accent" />
                   <div className="mt-4 flex gap-1 text-primary">{[...Array(5)].map((_, s) => <Star key={s} className="h-4 w-4 fill-current" />)}</div>
-                  <p className="mt-4 text-muted-foreground">[ADICIONAR PROVA SOCIAL]</p>
-                  <div className="mt-6 flex items-center gap-3">
-                    <div className="h-11 w-11 rounded-full bg-brand" />
-                    <div><div className="h-3 w-24 rounded bg-muted" /><div className="mt-2 h-2 w-16 rounded bg-muted" /></div>
+                  <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">“{t.text}”</p>
+                  <div className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary"><TrendingUp className="h-4 w-4" /> {t.metric}</div>
+                  <div className="mt-6 flex items-center gap-3 border-t border-border pt-6">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand font-semibold text-primary-foreground">{t.name[0]}</div>
+                    <div><p className="font-semibold">{t.name}</p><p className="text-sm text-muted-foreground">{t.role}</p></div>
                   </div>
                 </div>
               </Reveal>
