@@ -1,23 +1,331 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  ArrowRight, MessageCircle, Clock, Moon, Repeat, ShoppingCart, Bot, Headphones, BellRing,
+  Filter, Zap, TrendingUp, Users, Layers, Sparkles, Quote, Star, Send, CheckCircle2, Instagram,
+} from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "NexTalk.ai — Vendas e atendimento com IA no WhatsApp e Instagram" },
+      { name: "description", content: "Agentes de IA que vendem e atendem 24h no WhatsApp e Instagram da sua loja Shopify." },
+      { property: "og:title", content: "NexTalk.ai — Vendas e atendimento com IA" },
+      { property: "og:description", content: "Automatize vendas e atendimento da sua loja no WhatsApp e Instagram, 24 horas por dia." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <div ref={ref} style={{ transitionDelay: `${delay}ms` }} className={`reveal ${inView ? "in" : ""} ${className}`}>{children}</div>;
+}
+
+function Logo() {
+  return (
+    <a href="#top" className="flex items-center space-x-3">
+      <img alt="Nextalk Icon" width={40} height={40} className="rounded-lg" src="/logo-icon.png" />
+      <span className="text-2xl font-bold gradient-text">Nextalk</span>
+    </a>
+  );
+}
+
+function CTA({ label = "Solicite uma demonstração!" }: { label?: string }) {
+  return (
+    <a href="#demo" className="group inline-flex items-center gap-3 rounded-xl bg-secondary px-7 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
+      <MessageCircle className="h-5 w-5 animate-wiggle" />
+      {label}
+      <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+    </a>
+  );
+}
+
+function Pill({ icon: Icon, children }: { icon: typeof Sparkles; children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
+      <Icon className="h-4 w-4 animate-pulse" /> {children}
+    </span>
+  );
+}
+
+function SectionHead({ pill, pillIcon, title, sub }: { pill: string; pillIcon: typeof Sparkles; title: ReactNode; sub?: ReactNode }) {
+  return (
+    <Reveal className="mx-auto mb-16 max-w-3xl text-center">
+      <Pill icon={pillIcon}>{pill}</Pill>
+      <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl">{title}</h2>
+      {sub && <p className="mt-6 text-lg text-muted-foreground">{sub}</p>}
+    </Reveal>
+  );
+}
+
+function FeatureCard({ icon: Icon, title, text, i, tone }: { icon: typeof Sparkles; title: string; text: string; i: number; tone: string }) {
+  return (
+    <Reveal delay={i * 120}>
+      <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-background p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
+        <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-20" />
+        <div className={`icon-pop mb-6 flex h-14 w-14 items-center justify-center rounded-xl ${tone}`}>
+          <Icon className="h-7 w-7" />
+        </div>
+        <h3 className="mb-3 text-xl font-semibold">{title}</h3>
+        <p className="leading-relaxed text-muted-foreground">{text}</p>
+      </div>
+    </Reveal>
+  );
+}
+
+const tones = ["bg-primary/10 text-primary", "bg-secondary/10 text-secondary", "bg-accent/10 text-accent", "bg-primary/10 text-primary"];
+
+const problems = [
+  { icon: Clock, title: "Resposta que demora, venda que esfria", text: "O cliente pergunta sobre um produto e espera. Se a resposta chega horas depois, o interesse já passou." },
+  { icon: Moon, title: "Atendimento com hora para acabar", text: "Dúvidas à noite e no fim de semana ficam sem resposta, justamente quando muita gente está navegando e comprando." },
+  { icon: Repeat, title: "Perguntas repetidas lotam o dia", text: "Frete, tamanho, prazo, troca e “cadê meu pedido?”. Você ou sua equipe passam o dia respondendo o mesmo, em vez de cuidar da operação e do crescimento da loja." },
+  { icon: ShoppingCart, title: "Conversas que não viram pedido", text: "O cliente pede informação, monta o carrinho e some. Na correria, ninguém retoma o contato, e a venda fica para trás." },
+];
+const solutions = [
+  { icon: Bot, title: "Venda completa na conversa", text: "O agente encontra o produto pelo que o cliente descreve, tira dúvidas, ajuda a escolher cor e tamanho, monta o carrinho, calcula o frete e envia o link de checkout." },
+  { icon: Headphones, title: "Atendimento e pós-venda automáticos", text: "Rastreio, trocas, devoluções e políticas da loja respondidos na hora, com verificação de identidade antes de mostrar dados do pedido." },
+  { icon: BellRing, title: "Avisos proativos no WhatsApp", text: "O cliente recebe o status do pedido a cada etapa, e quem deixou produtos no carrinho recebe um lembrete para concluir a compra." },
+  { icon: Filter, title: "Funil de vendas organizado", text: "Cada conversa é acompanhada do primeiro contato até a compra, com follow-up automático para quem parou de responder." },
+];
+const benefits = [
+  { icon: Zap, title: "Resposta imediata, a qualquer hora", text: "Seus clientes são atendidos em segundos, de dia, de noite e no fim de semana, sem fila." },
+  { icon: TrendingUp, title: "Mais conversas viram pedidos", text: "O atendimento já conduz o cliente até o checkout, em vez de só responder perguntas." },
+  { icon: Users, title: "Menos trabalho repetitivo para a equipe", text: "Os agentes resolvem as dúvidas do dia a dia. Quando um caso precisa de uma pessoa, a conversa é transferida com o contexto pronto." },
+  { icon: Layers, title: "Um só atendimento em todos os canais", text: "WhatsApp e Instagram com a mesma inteligência e o mesmo histórico do cliente." },
+];
+
+function Blobs() {
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 bg-grid" />
+      <div className="animate-blob absolute -left-20 top-20 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
+      <div className="animate-blob absolute right-0 top-40 h-96 w-96 rounded-full bg-accent/20 blur-3xl [animation-delay:-5s]" />
+      <div className="animate-blob absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-secondary/15 blur-3xl [animation-delay:-9s]" />
+    </div>
+  );
+}
+
+function ChatMock() {
+  return (
+    <div className="relative mx-auto mt-20 max-w-4xl">
+      <div className="absolute inset-0 -rotate-3 transform rounded-3xl bg-gradient-to-r from-primary/20 to-accent/20 blur-3xl" />
+      <div className="relative grid gap-6 rounded-3xl border border-border bg-background/80 p-6 shadow-brand backdrop-blur md:grid-cols-5">
+        <div className="space-y-3 md:col-span-2">
+          {[{ n: "Mariana", m: "Tem o vestido azul no M?", c: "WhatsApp" }, { n: "Lucas", m: "Cadê meu pedido?", c: "Instagram" }, { n: "Ana", m: "Qual o frete para SP?", c: "WhatsApp" }].map((x, i) => (
+            <div key={x.n} className={`flex items-center gap-3 rounded-xl border border-border p-3 ${i === 0 ? "bg-primary/5" : "bg-card"}`}>
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{x.n[0]}</div>
+              <div className="min-w-0 flex-1 text-left">
+                <div className="flex items-center justify-between text-sm font-semibold">{x.n}
+                  {x.c === "WhatsApp" ? <MessageCircle className="h-4 w-4 text-whatsapp" /> : <Instagram className="h-4 w-4 text-accent" />}
+                </div>
+                <p className="truncate text-xs text-muted-foreground">{x.m}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col gap-3 rounded-2xl bg-card p-4 text-left text-sm md:col-span-3">
+          <div className="max-w-[80%] self-start rounded-2xl rounded-bl-sm bg-muted px-4 py-2">Tem o vestido azul no M?</div>
+          <div className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-brand px-4 py-2 text-primary-foreground">Tem sim! 💙 Restam 3 unidades. Já adicionei ao seu carrinho. Frete para seu CEP: R$ 14,90.</div>
+          <div className="flex max-w-[85%] items-center gap-2 self-end rounded-2xl rounded-br-sm bg-secondary px-4 py-2 text-secondary-foreground"><CheckCircle2 className="h-4 w-4" /> Link de checkout enviado</div>
+          <div className="flex gap-1 self-start rounded-2xl bg-muted px-4 py-3">
+            {[0, 1, 2].map((d) => <span key={d} className="animate-typing h-2 w-2 rounded-full bg-muted-foreground" style={{ animationDelay: `${d * 0.2}s` }} />)}
+          </div>
+        </div>
+      </div>
+      <div className="animate-float absolute -left-6 -top-6 hidden items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold shadow-brand md:flex"><Zap className="h-4 w-4 text-primary" /> 24h por dia</div>
+      <div className="animate-float absolute -bottom-6 -right-6 hidden items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold shadow-brand [animation-delay:-2s] md:flex"><ShoppingCart className="h-4 w-4 text-accent" /> Venda fechada</div>
+    </div>
+  );
+}
+
+function Divider() {
+  return <div className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-primary/30 to-transparent" />;
+}
+
+function DemoForm() {
+  const [sent, setSent] = useState(false);
+  const field = "w-full rounded-xl border border-border bg-input px-4 py-3.5 outline-none transition focus:border-primary focus:bg-background focus:ring-4 focus:ring-primary/15";
+  if (sent) return (
+    <div className="py-12 text-center">
+      <CheckCircle2 className="animate-float mx-auto h-16 w-16 text-primary" />
+      <p className="mt-4 text-xl font-semibold">Recebemos seus dados!</p>
+      <p className="mt-2 text-muted-foreground">Em breve entraremos em contato.</p>
+    </div>
+  );
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4 text-left">
+      <input required className={field} placeholder="Seu nome completo" />
+      <input required type="email" className={field} placeholder="E-mail" />
+      <input required type="tel" className={field} placeholder="WhatsApp com DDD" />
+      <input required className={field} placeholder="Nome da loja" />
+      <select required defaultValue="" className={field}>
+        <option value="" disabled>Qual plataforma de e-commerce você utiliza?</option>
+        {["Shopify", "Nuvemshop", "VTEX", "Tray", "WooCommerce", "Loja Integrada", "Outra"].map((o) => <option key={o}>{o}</option>)}
+      </select>
+      <button type="submit" className="group flex w-full items-center justify-center gap-3 rounded-xl bg-secondary px-7 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
+        <Send className="h-5 w-5 transition-transform group-hover:rotate-12" /> Solicite uma demonstração! <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+      </button>
+    </form>
+  );
+}
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div id="top" className="min-h-screen bg-background font-sans text-foreground">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+          <Logo />
+          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
+            <a href="#problema" className="transition hover:text-primary">Problema</a>
+            <a href="#solucao" className="transition hover:text-primary">Solução</a>
+            <a href="#beneficios" className="transition hover:text-primary">Benefícios</a>
+            <a href="#demo" className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground transition hover:bg-secondary/90">Demonstração</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden px-6 pb-28 pt-24">
+        <Blobs />
+        <div className="relative mx-auto max-w-5xl text-center">
+          <Reveal><Pill icon={Sparkles}>Agentes de IA para e-commerce</Pill></Reveal>
+          <Reveal delay={100}>
+            <h1 className="mt-8 text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
+              Automatize as vendas e o atendimento da sua loja no <span className="gradient-text">WhatsApp e no Instagram</span>, 24 horas por dia.
+            </h1>
+          </Reveal>
+          <Reveal delay={200}>
+            <p className="mx-auto mt-8 max-w-3xl text-lg text-muted-foreground md:text-xl">
+              Os agentes de IA da NexTalk.ai conversam com seus clientes, apresentam produtos, montam o carrinho, fecham a venda e resolvem o pós-venda. Tudo conectado à sua loja Shopify.
+            </p>
+          </Reveal>
+          <Reveal delay={300} className="mt-10 flex flex-col items-center gap-4">
+            <CTA />
+            <p className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-primary" /> Fluxos prontos. Sem projeto de tecnologia.</p>
+          </Reveal>
+          <Reveal delay={400}><ChatMock /></Reveal>
+        </div>
+      </section>
+
+      {/* PROBLEMA */}
+      <section id="problema" className="bg-card px-6 py-28">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead pill="O problema" pillIcon={Clock}
+            title={<>Seus clientes chamam no WhatsApp e no Instagram. <span className="gradient-text">Quem está respondendo?</span></>}
+            sub="Cada mensagem é uma venda em andamento. Quando a resposta demora ou não vem, o cliente compra em outro lugar." />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {problems.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i] ?? ""} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* SOLUÇÃO */}
+      <section id="solucao" className="relative overflow-hidden px-6 py-28">
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl">
+          <SectionHead pill="A solução" pillIcon={Bot}
+            title={<>Agentes de IA que <span className="gradient-text">vendem e atendem</span> pelo WhatsApp e Instagram da sua loja.</>}
+            sub="Conecte sua loja Shopify e ative os fluxos prontos. A NexTalk.ai atende cada cliente com os dados reais da loja: catálogo, estoque, frete e pedidos." />
+          <div className="grid gap-6 md:grid-cols-2">
+            {solutions.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i] ?? ""} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* BENEFÍCIOS - gradient band */}
+      <section id="beneficios" className="relative overflow-hidden bg-brand-3 px-6 py-28 text-primary-foreground">
+        <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,var(--primary-foreground)_1px,transparent_0)] [background-size:28px_28px]" />
+        <div className="relative mx-auto max-w-7xl">
+          <Reveal className="mx-auto mb-16 max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-4 py-1.5 text-sm font-medium"><TrendingUp className="h-4 w-4 animate-pulse" /> Benefícios</span>
+            <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl">Sua loja vende e atende o tempo todo, sem depender do dono.</h2>
+            <p className="mt-6 text-lg opacity-90">Com vendas e atendimento automatizados no WhatsApp e no Instagram, cada cliente recebe resposta na hora e sua equipe ganha tempo para o que importa.</p>
+          </Reveal>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {benefits.map((b, i) => (
+              <Reveal key={b.title} delay={i * 120}>
+                <div className="group h-full rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-primary-foreground/15">
+                  <div className="icon-pop mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-primary-foreground text-secondary"><b.icon className="h-7 w-7" /></div>
+                  <h3 className="mb-3 text-xl font-semibold">{b.title}</h3>
+                  <p className="leading-relaxed opacity-90">{b.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROVA */}
+      <section className="bg-card px-6 py-28">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead pill="Prova e confiança" pillIcon={Star}
+            title={<>Veja o que as empresas falam sobre a <span className="gradient-text">NexTalk.ai!</span></>}
+            sub="[ADICIONAR PROVA SOCIAL]" />
+          <div className="grid gap-6 md:grid-cols-3">
+            {[0, 1, 2].map((i) => (
+              <Reveal key={i} delay={i * 120}>
+                <div className="group h-full rounded-2xl border border-dashed border-primary/30 bg-background p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-brand">
+                  <Quote className="icon-pop h-10 w-10 text-accent" />
+                  <div className="mt-4 flex gap-1 text-primary">{[...Array(5)].map((_, s) => <Star key={s} className="h-4 w-4 fill-current" />)}</div>
+                  <p className="mt-4 text-muted-foreground">[ADICIONAR PROVA SOCIAL]</p>
+                  <div className="mt-6 flex items-center gap-3">
+                    <div className="h-11 w-11 rounded-full bg-brand" />
+                    <div><div className="h-3 w-24 rounded bg-muted" /><div className="mt-2 h-2 w-16 rounded bg-muted" /></div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Divider />
+
+      {/* FORM */}
+      <section id="demo" className="relative overflow-hidden px-6 py-28">
+        <Blobs />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+          <Reveal>
+            <Pill icon={Send}>Demonstração</Pill>
+            <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl">Preencha os dados abaixo e veja a <span className="gradient-text">NexTalk.ai na prática!</span></h2>
+            <div className="mt-10 flex items-center gap-4">
+              <img src="/logo-icon.png" alt="" width={56} height={56} className="animate-float rounded-xl" />
+              <div className="flex gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-whatsapp/15 text-whatsapp"><MessageCircle className="h-6 w-6 animate-wiggle" /></span>
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent"><Instagram className="h-6 w-6 animate-wiggle [animation-delay:-1s]" /></span>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal delay={150}>
+            <div className="relative">
+              <div className="absolute inset-0 -rotate-3 rounded-3xl bg-gradient-to-r from-primary/20 to-accent/20 blur-2xl" />
+              <div className="relative rounded-3xl border border-border bg-background p-8 shadow-brand md:p-10"><DemoForm /></div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <footer className="border-t border-border bg-card px-6 py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
+          <Logo />
+          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} NexTalk.ai. Todos os direitos reservados.</p>
+        </div>
+      </footer>
+
+      <a href="#demo" aria-label="WhatsApp" className="animate-float fixed bottom-6 right-6 z-50 flex h-16 w-16 items-center justify-center rounded-full bg-whatsapp text-primary-foreground shadow-brand transition hover:scale-110">
+        <MessageCircle className="h-8 w-8" />
+      </a>
     </div>
   );
 }
