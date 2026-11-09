@@ -25,7 +25,7 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
+    const io = new IntersectionObserver(([e]) => { if (e?.isIntersecting) { setInView(true); io.disconnect(); } }, { threshold: 0.15 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -225,7 +225,7 @@ function Index() {
             title={<>Seus clientes chamam no WhatsApp e no Instagram. <span className="gradient-text">Quem está respondendo?</span></>}
             sub="Cada mensagem é uma venda em andamento. Quando a resposta demora ou não vem, o cliente compra em outro lugar." />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {problems.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i]} />)}
+            {problems.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i] ?? ""} />)}
           </div>
         </div>
       </section>
@@ -238,7 +238,7 @@ function Index() {
             title={<>Agentes de IA que <span className="gradient-text">vendem e atendem</span> pelo WhatsApp e Instagram da sua loja.</>}
             sub="Conecte sua loja Shopify e ative os fluxos prontos. A NexTalk.ai atende cada cliente com os dados reais da loja: catálogo, estoque, frete e pedidos." />
           <div className="grid gap-6 md:grid-cols-2">
-            {solutions.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i]} />)}
+            {solutions.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i] ?? ""} />)}
           </div>
         </div>
       </section>
