@@ -108,7 +108,7 @@ const benefits = [
 const testimonials = [
   { name: "Camila Ribeiro", role: "Fundadora, Ateliê Flor de Lis", metric: "Atendimento 24h sem equipe extra", text: "Antes eu passava a noite respondendo frete e tamanho no WhatsApp. Hoje o agente resolve tudo, monta o carrinho e manda o link de checkout. Acordo com pedidos feitos de madrugada." },
   { name: "Rafael Monteiro", role: "Diretor de e-commerce, Urban Step", metric: "Mais conversas viram pedidos", text: "O lembrete de carrinho abandonado no WhatsApp trouxe de volta vendas que a gente simplesmente perdia. E o follow-up automático mantém o funil organizado sem ninguém precisar lembrar." },
-  { name: "Juliana Costa", role: "Gerente de atendimento, Casa Aurora", metric: "Menos perguntas repetidas para a equipe", text: "“Cadê meu pedido?” deixou de lotar nosso dia. Rastreio e trocas são respondidos na hora, e quando precisa de uma pessoa a conversa chega com todo o contexto." },
+  { name: "Juliana Costa", role: "Gerente de atendimento, Casa Aurora", metric: "Menos perguntas repetidas para a equipe", text: "Cadê meu pedido? Essa pergunta deixou de lotar nosso dia. Rastreio e trocas são respondidos na hora, e quando precisa de uma pessoa a conversa chega com todo o contexto." },
 ];
 
 function Blobs() {
