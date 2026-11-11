@@ -246,7 +246,7 @@ function Index() {
           <div>
             <Reveal><Pill icon={Sparkles}>Agentes de IA · E-commerce · WhatsApp</Pill></Reveal>
             <Reveal delay={100}>
-              <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-6xl">
+              <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl xl:text-[3.4rem]">
                 Automatize as vendas e o atendimento da sua loja no <span className="text-primary">WhatsApp e no Instagram</span>, 24 horas por dia.
               </h1>
             </Reveal>
