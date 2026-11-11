@@ -290,7 +290,7 @@ function Index() {
       </section>
 
       {/* BENEFÍCIOS - gradient band */}
-      <section id="beneficios" className="relative overflow-hidden bg-brand-3 px-6 py-28 text-primary-foreground"><div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" /></span>
+      <section id="beneficios" className="relative overflow-hidden bg-brand-3 px-6 py-28 text-primary-foreground"><div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,var(--primary-foreground)_1px,transparent_0)] [background-size:28px_28px]" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal className="mx-auto mb-16 max-w-3xl text-center">
