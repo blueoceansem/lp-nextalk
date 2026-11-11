@@ -74,25 +74,25 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.25 0 0);
-  --card: oklch(0.98 0 0);
+  --background: oklch(0.985 0.008 300);
+  --foreground: oklch(0.17 0.03 290);
+  --card: oklch(0.965 0.018 300);
   --card-foreground: oklch(0.25 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0 0);
-  --primary: oklch(0.55 0.15 264);
+  --primary: oklch(0.5 0.2 295);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.45 0.2 300);
+  --secondary: oklch(0.42 0.19 293);
   --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.65 0.25 330);
+  --muted: oklch(0.95 0.02 300);
+  --muted-foreground: oklch(0.45 0.02 290);
+  --accent: oklch(0.6 0.2 300);
   --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.96 0 0);
-  --ring: oklch(0.55 0.15 264);
+  --border: oklch(0.9 0.03 300);
+  --input: oklch(0.97 0.012 300);
+  --ring: oklch(0.5 0.2 295);
   --whatsapp: oklch(0.75 0.18 150);
   --chart-1: oklch(0.55 0.15 264);
   --chart-2: oklch(0.45 0.2 300);
@@ -107,14 +107,20 @@
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0.9 0 0);
   --sidebar-ring: oklch(0.55 0.15 264);
-  --gradient-brand: linear-gradient(135deg, var(--primary), var(--accent));
-  --gradient-brand-3: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+  --gradient-brand: linear-gradient(135deg, var(--secondary), var(--accent));
+  --ink: oklch(0.16 0.04 290);
+  --ink-2: oklch(0.22 0.07 292);
+  --lilac: oklch(0.8 0.1 300);
+  --gradient-brand-3: linear-gradient(160deg, var(--ink), var(--ink-2));
   --shadow-brand: 0 20px 50px -20px color-mix(in oklab, var(--secondary) 45%, transparent);
 }
 
 @theme inline {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --color-whatsapp: var(--whatsapp);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-lilac: var(--lilac);
 }
 
 @utility gradient-text {
@@ -127,9 +133,8 @@
 @utility bg-brand-3 { background-image: var(--gradient-brand-3); }
 @utility shadow-brand { box-shadow: var(--shadow-brand); }
 @utility bg-grid {
-  background-image: linear-gradient(color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--primary) 22%, transparent) 1px, transparent 1.5px);
+  background-size: 32px 32px;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
