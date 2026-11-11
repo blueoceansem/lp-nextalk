@@ -36,14 +36,14 @@ function Logo() {
   return (
     <a href="#top" className="flex items-center space-x-3">
       <img alt="Nextalk Icon" width={40} height={40} className="rounded-lg" src="/logo-icon.png" />
-      <span className="text-2xl font-bold gradient-text">Nextalk</span>
+      <span className="text-2xl font-bold tracking-tight text-secondary">NexTalk<span className="text-accent">.ai</span></span>
     </a>
   );
 }
 
 function CTA({ label = "Solicite uma demonstração!" }: { label?: string }) {
   return (
-    <a href="#demo" className="group inline-flex items-center gap-3 rounded-xl bg-secondary px-7 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
+    <a href="#demo" className="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
       <MessageCircle className="h-5 w-5 animate-wiggle" />
       {label}
       <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -53,7 +53,7 @@ function CTA({ label = "Solicite uma demonstração!" }: { label?: string }) {
 
 function Pill({ icon: Icon, children }: { icon: typeof Sparkles; children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-sm font-medium text-accent">
+    <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-secondary">
       <Icon className="h-4 w-4 animate-pulse" /> {children}
     </span>
   );
@@ -63,7 +63,7 @@ function SectionHead({ pill, pillIcon, title, sub }: { pill: string; pillIcon: t
   return (
     <Reveal className="mx-auto mb-16 max-w-3xl text-center">
       <Pill icon={pillIcon}>{pill}</Pill>
-      <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl">{title}</h2>
+      <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">{title}</h2>
       {sub && <p className="mt-6 text-lg text-muted-foreground">{sub}</p>}
     </Reveal>
   );
@@ -72,7 +72,7 @@ function SectionHead({ pill, pillIcon, title, sub }: { pill: string; pillIcon: t
 function FeatureCard({ icon: Icon, title, text, i, tone }: { icon: typeof Sparkles; title: string; text: string; i: number; tone: string }) {
   return (
     <Reveal delay={i * 120}>
-      <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-background p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
+      <div className="group relative h-full overflow-hidden rounded-3xl border border-border bg-background/80 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
         <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-20" />
         <div className={`icon-pop mb-6 flex h-14 w-14 items-center justify-center rounded-xl ${tone}`}>
           <Icon className="h-7 w-7" />
@@ -84,7 +84,7 @@ function FeatureCard({ icon: Icon, title, text, i, tone }: { icon: typeof Sparkl
   );
 }
 
-const tones = ["bg-primary/10 text-primary", "bg-secondary/10 text-secondary", "bg-accent/10 text-accent", "bg-primary/10 text-primary"];
+const tones = ["bg-brand text-primary-foreground", "bg-brand text-primary-foreground", "bg-brand text-primary-foreground", "bg-brand text-primary-foreground"];
 
 const problems = [
   { icon: Clock, title: "Resposta que demora, venda que esfria", text: "O cliente pergunta sobre um produto e espera. Se a resposta chega horas depois, o interesse já passou." },
@@ -155,6 +155,44 @@ function ChatMock() {
   );
 }
 
+function PhoneMock() {
+  const msgs: [boolean, string][] = [
+    [false, "Oi! Tem o vestido azul no M? 👗"],
+    [true, "Tem sim! Restam 3 unidades. Já adicionei ao seu carrinho. Frete para seu CEP: R$ 14,90 🚚"],
+    [false, "Perfeito, pode fechar!"],
+    [true, "Pronto! Aqui está seu link de checkout ✅"],
+  ];
+  return (
+    <div className="relative mx-auto w-full max-w-[320px]">
+      <div className="absolute inset-0 scale-110 rounded-full bg-primary/25 blur-3xl" />
+      <div className="relative rounded-[2.75rem] border-[6px] border-ink bg-ink p-0 shadow-brand">
+        <div className="mx-auto mt-3 h-1.5 w-20 rounded-full bg-ink-2" />
+        <div className="mt-3 flex items-center gap-3 border-b border-primary-foreground/10 bg-ink-2 px-4 py-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-bold text-primary-foreground">N</div>
+          <div><p className="text-sm font-semibold text-primary-foreground">NexTalk.ai</p><p className="flex items-center gap-1 text-xs text-whatsapp"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-whatsapp" />online agora</p></div>
+        </div>
+        <div className="space-y-3 rounded-b-[2.3rem] bg-ink px-4 pb-6 pt-4 text-xs text-primary-foreground">
+          <div className="mx-auto w-fit rounded-md border border-primary/40 bg-primary/15 px-3 py-1 text-lilac">🛒 Carrinho abandonado detectado</div>
+          {msgs.map(([bot, m], i) => (
+            <div key={i} className={`max-w-[82%] rounded-2xl px-3 py-2 leading-relaxed ${bot ? "rounded-bl-sm bg-ink-2" : "ml-auto rounded-br-sm bg-secondary"}`}>{m}</div>
+          ))}
+          <div className="flex w-fit gap-1 rounded-2xl bg-ink-2 px-3 py-2.5">
+            {[0, 1, 2].map((d) => <span key={d} className="animate-typing h-1.5 w-1.5 rounded-full bg-lilac" style={{ animationDelay: `${d * 0.2}s` }} />)}
+          </div>
+        </div>
+      </div>
+      <div className="animate-float absolute -left-16 top-1/3 hidden items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 shadow-brand md:flex">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-primary-foreground"><Zap className="h-4 w-4" /></span>
+        <div><p className="text-lg font-bold leading-none">24h</p><p className="text-[11px] text-muted-foreground">por dia</p></div>
+      </div>
+      <div className="animate-float absolute -right-14 bottom-16 hidden items-center gap-3 rounded-2xl border border-border bg-background px-4 py-3 shadow-brand [animation-delay:-2s] md:flex">
+        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-primary-foreground"><ShoppingCart className="h-4 w-4" /></span>
+        <div><p className="text-sm font-bold leading-none">Venda</p><p className="text-[11px] text-muted-foreground">fechada</p></div>
+      </div>
+    </div>
+  );
+}
+
 function Divider() {
   return <div className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-primary/30 to-transparent" />;
 }
@@ -179,7 +217,7 @@ function DemoForm() {
         <option value="" disabled>Qual plataforma de e-commerce você utiliza?</option>
         {["Shopify", "Nuvemshop", "VTEX", "Tray", "WooCommerce", "Loja Integrada", "Outra"].map((o) => <option key={o}>{o}</option>)}
       </select>
-      <button type="submit" className="group flex w-full items-center justify-center gap-3 rounded-xl bg-secondary px-7 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
+      <button type="submit" className="group flex w-full items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
         <Send className="h-5 w-5 transition-transform group-hover:rotate-12" /> Solicite uma demonstração! <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </button>
     </form>
@@ -189,44 +227,46 @@ function DemoForm() {
 function Index() {
   return (
     <div id="top" className="min-h-screen bg-background font-sans text-foreground">
-      <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-transparent bg-background/70 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
           <Logo />
           <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
             <a href="#problema" className="transition hover:text-primary">Problema</a>
             <a href="#solucao" className="transition hover:text-primary">Solução</a>
             <a href="#beneficios" className="transition hover:text-primary">Benefícios</a>
-            <a href="#demo" className="rounded-lg bg-secondary px-4 py-2 text-secondary-foreground transition hover:bg-secondary/90">Demonstração</a>
+            <a href="#demo" className="rounded-full bg-brand px-5 py-2.5 text-primary-foreground shadow-brand transition hover:-translate-y-0.5">Demonstração</a>
           </nav>
         </div>
       </header>
 
       {/* HERO */}
-      <section className="relative overflow-hidden px-6 pb-28 pt-24">
+      <section className="relative overflow-hidden px-6 pb-28 pt-16 md:pt-24">
         <Blobs />
-        <div className="relative mx-auto max-w-5xl text-center">
-          <Reveal><Pill icon={Sparkles}>Agentes de IA para e-commerce</Pill></Reveal>
-          <Reveal delay={100}>
-            <h1 className="mt-8 text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl">
-              Automatize as vendas e o atendimento da sua loja no <span className="gradient-text">WhatsApp e no Instagram</span>, 24 horas por dia.
-            </h1>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="mx-auto mt-8 max-w-3xl text-lg text-muted-foreground md:text-xl">
-              Os agentes de IA da NexTalk.ai conversam com seus clientes, apresentam produtos, montam o carrinho, fecham a venda e resolvem o pós-venda. Tudo conectado à sua loja Shopify.
-            </p>
-          </Reveal>
-          <Reveal delay={300} className="mt-10 flex flex-col items-center gap-4">
-            <CTA />
-            <p className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-primary" /> Fluxos prontos. Sem projeto de tecnologia.</p>
-          </Reveal>
-          <Reveal delay={400}><ChatMock /></Reveal>
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+          <div>
+            <Reveal><Pill icon={Sparkles}>Agentes de IA · E-commerce · WhatsApp</Pill></Reveal>
+            <Reveal delay={100}>
+              <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-6xl">
+                Automatize as vendas e o atendimento da sua loja no <span className="text-primary">WhatsApp e no Instagram</span>, 24 horas por dia.
+              </h1>
+            </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                Os agentes de IA da NexTalk.ai conversam com seus clientes, apresentam produtos, montam o carrinho, fecham a venda e resolvem o pós-venda. Tudo conectado à sua loja Shopify.
+              </p>
+            </Reveal>
+            <Reveal delay={300} className="mt-10 flex flex-col items-start gap-5">
+              <CTA />
+              <p className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-whatsapp" /> Fluxos prontos. Sem projeto de tecnologia.</p>
+            </Reveal>
+          </div>
+          <Reveal delay={300}><PhoneMock /></Reveal>
         </div>
       </section>
 
       {/* PROBLEMA */}
-      <section id="problema" className="bg-card px-6 py-28">
-        <div className="mx-auto max-w-7xl">
+      <section id="problema" className="relative bg-card px-6 py-28"><div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
+        <div className="relative mx-auto max-w-7xl">
           <SectionHead pill="O problema" pillIcon={Clock}
             title={<>Seus clientes chamam no WhatsApp e no Instagram. <span className="gradient-text">Quem está respondendo?</span></>}
             sub="Cada mensagem é uma venda em andamento. Quando a resposta demora ou não vem, o cliente compra em outro lugar." />
@@ -250,19 +290,19 @@ function Index() {
       </section>
 
       {/* BENEFÍCIOS - gradient band */}
-      <section id="beneficios" className="relative overflow-hidden bg-brand-3 px-6 py-28 text-primary-foreground">
+      <section id="beneficios" className="relative overflow-hidden bg-brand-3 px-6 py-28 text-primary-foreground"><div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" /></span>
         <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,var(--primary-foreground)_1px,transparent_0)] [background-size:28px_28px]" />
         <div className="relative mx-auto max-w-7xl">
           <Reveal className="mx-auto mb-16 max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-4 py-1.5 text-sm font-medium"><TrendingUp className="h-4 w-4 animate-pulse" /> Benefícios</span>
-            <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl">Sua loja vende e atende o tempo todo, sem depender do dono.</h2>
+            <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">Sua loja vende e atende o tempo todo, sem depender do dono.</h2>
             <p className="mt-6 text-lg opacity-90">Com vendas e atendimento automatizados no WhatsApp e no Instagram, cada cliente recebe resposta na hora e sua equipe ganha tempo para o que importa.</p>
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {benefits.map((b, i) => (
               <Reveal key={b.title} delay={i * 120}>
-                <div className="group h-full rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-primary-foreground/15">
-                  <div className="icon-pop mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-primary-foreground text-secondary"><b.icon className="h-7 w-7" /></div>
+                <div className="group h-full rounded-3xl border border-primary-foreground/10 bg-primary-foreground/5 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-primary-foreground/15">
+                  <div className="icon-pop mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-brand text-primary-foreground"><b.icon className="h-7 w-7" /></div>
                   <h3 className="mb-3 text-xl font-semibold">{b.title}</h3>
                   <p className="leading-relaxed opacity-90">{b.text}</p>
                 </div>
@@ -281,7 +321,7 @@ function Index() {
           <div className="grid gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={i * 120}>
-                <div className="group flex h-full flex-col rounded-2xl border border-border bg-background p-8 transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
+                <div className="group flex h-full flex-col rounded-3xl border border-border bg-background/80 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
                   <Quote className="icon-pop h-10 w-10 text-accent" />
                   <div className="mt-4 flex gap-1 text-primary">{[...Array(5)].map((_, s) => <Star key={s} className="h-4 w-4 fill-current" />)}</div>
                   <p className="mt-4 flex-1 leading-relaxed text-muted-foreground">“{t.text}”</p>
@@ -305,7 +345,7 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <Pill icon={Send}>Demonstração</Pill>
-            <h2 className="mt-6 text-3xl font-bold leading-tight tracking-tight md:text-5xl">Preencha os dados abaixo e veja a <span className="gradient-text">NexTalk.ai na prática!</span></h2>
+            <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">Preencha os dados abaixo e veja a <span className="gradient-text">NexTalk.ai na prática!</span></h2>
             <div className="mt-10 flex items-center gap-4">
               <img src="/logo-icon.png" alt="" width={56} height={56} className="animate-float rounded-xl" />
               <div className="flex gap-3">
