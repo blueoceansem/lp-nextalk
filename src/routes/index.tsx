@@ -35,8 +35,7 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
 function Logo() {
   return (
     <a href="#top" className="flex items-center space-x-3">
-      <img alt="Nextalk Icon" width={40} height={40} className="rounded-lg" src="/logo-icon.png" />
-      <span className="text-2xl font-bold tracking-tight text-secondary">NexTalk<span className="text-accent">.ai</span></span>
+      <img alt="NexTalk.ai" width={160} height={45} className="h-10 w-auto" src="/logo.svg" />
     </a>
   );
 }
@@ -347,7 +346,7 @@ function Index() {
             <Pill icon={Send}>Demonstração</Pill>
             <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">Preencha os dados abaixo e veja a <span className="gradient-text">NexTalk.ai na prática!</span></h2>
             <div className="mt-10 flex items-center gap-4">
-              <img src="/logo-icon.png" alt="" width={56} height={56} className="animate-float rounded-xl" />
+              <img src="/favicon.svg" alt="" width={56} height={56} className="animate-float" />
               <div className="flex gap-3">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-whatsapp/15 text-whatsapp"><MessageCircle className="h-6 w-6 animate-wiggle" /></span>
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent"><Instagram className="h-6 w-6 animate-wiggle [animation-delay:-1s]" /></span>
