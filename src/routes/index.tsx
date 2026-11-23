@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight, MessageCircle, Clock, Moon, Repeat, ShoppingCart, Bot, Headphones, BellRing,
-  Filter, Zap, TrendingUp, Users, Layers, Sparkles, Quote, Star, Send, CheckCircle2, Instagram,
+  Filter, Zap, TrendingUp, Users, Layers, Sparkles, Quote, Star, Send, CheckCircle2, Instagram, Store,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -107,7 +107,13 @@ const benefits = [
 const testimonials = [
   { name: "Camila Ribeiro", role: "Fundadora, Ateliê Flor de Lis", metric: "Atendimento 24h sem equipe extra", text: "Antes eu passava a noite respondendo frete e tamanho no WhatsApp. Hoje o agente resolve tudo, monta o carrinho e manda o link de checkout. Acordo com pedidos feitos de madrugada." },
   { name: "Rafael Monteiro", role: "Diretor de e-commerce, Urban Step", metric: "Mais conversas viram pedidos", text: "O lembrete de carrinho abandonado no WhatsApp trouxe de volta vendas que a gente simplesmente perdia. E o follow-up automático mantém o funil organizado sem ninguém precisar lembrar." },
-  { name: "Juliana Costa", role: "Gerente de atendimento, Casa Aurora", metric: "Menos perguntas repetidas para a equipe", text: "Cadê meu pedido? Essa pergunta deixou de lotar nosso dia. Rastreio e trocas são respondidos na hora, e quando precisa de uma pessoa a conversa chega com todo o contexto." },
+  { name: "João", role: "Gerente, CBD Com Receita", metric: "Da consulta à compra, sem fila", text: "Todo cliente que chega é atendido pelos agentes de IA da NexTalk.ai, do primeiro contato à compra. Quem ainda não tem receita sai com a consulta médica agendada. Quem já tem manda a receita, o agente lê, oferece os produtos certos e fecha a venda ali mesmo, no WhatsApp." },
+  { name: "Leandro", role: "Dono, Fast Tennis Praia Grande", metric: "Da dúvida à matrícula, sem reserva duplicada", text: "A NexTalk.ai virou a recepção da Fast Tennis. O agente tira dúvidas e qualifica cada lead, agenda aula experimental e personal com os horários reais e aluga quadra direto na agenda, sem reserva duplicada. Lembra o aluno na véspera, cuida da cobrança com educação e leva cada lead até a matrícula. Eu acompanho tudo pelos alertas e pelo resumo do dia no WhatsApp." },
+];
+
+const cases = [
+  { name: "Gisela", role: "CEO da SenseBe Natural", store: "Loja Shopify" },
+  { name: "Renata", role: "CEO da Vimm Active Wear", store: "Loja Shopify" },
 ];
 
 function Blobs() {
@@ -317,7 +323,7 @@ function Index() {
           <SectionHead pill="Prova e confiança" pillIcon={Star}
             title={<>Veja o que as empresas falam sobre a <span className="gradient-text">NexTalk.ai!</span></>}
             sub="Lojas que automatizaram vendas e atendimento no WhatsApp e no Instagram contam como a rotina mudou." />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={i * 120}>
                 <div className="group flex h-full flex-col rounded-3xl border border-border bg-background/80 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
@@ -332,6 +338,30 @@ function Index() {
                 </div>
               </Reveal>
             ))}
+          </div>
+
+          <div className="mt-20">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Pill icon={Store}>Cases</Pill>
+                <h3 className="mt-4 text-2xl font-bold tracking-[-0.02em] md:text-3xl">Lojas Shopify que já atendem e vendem com a <span className="gradient-text">NexTalk.ai</span></h3>
+              </div>
+              <p className="max-w-sm text-muted-foreground">Cada case começa com uma demonstração na loja real: o agente aprende o catálogo, as políticas e a rotina do time.</p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2">
+              {cases.map((c, i) => (
+                <Reveal key={c.name} delay={i * 120}>
+                  <div className="group flex h-full items-center gap-5 rounded-3xl border border-border bg-background/80 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:border-primary/30 hover:shadow-brand">
+                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-xl font-semibold text-primary-foreground transition-transform duration-500 group-hover:scale-110">{c.name[0]}</div>
+                    <div className="min-w-0">
+                      <p className="text-lg font-semibold">{c.name}</p>
+                      <p className="text-sm text-muted-foreground">{c.role}</p>
+                      <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary"><Store className="h-4 w-4" /> {c.store}</div>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
