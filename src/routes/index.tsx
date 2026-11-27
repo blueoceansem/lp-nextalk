@@ -114,8 +114,8 @@ const testimonials = [
 ];
 
 const prints = [
-  { src: sensebePrint.url, alt: "Conversa de venda no WhatsApp da SenseBe Natural", caption: "SenseBe · WhatsApp" },
-  { src: fastTennisPrint.url, alt: "Respostas automáticas no Instagram da Fast Tennis", caption: "Fast Tennis · Instagram" },
+  { src: sensebePrint.url, alt: "Conversa de venda no WhatsApp da SenseBe Natural", caption: "SenseBe · WhatsApp", pos: "center 12%" },
+  { src: fastTennisPrint.url, alt: "Respostas automáticas no Instagram da Fast Tennis", caption: "Fast Tennis · Instagram", pos: "center 58%" },
 ];
 
 const cases = [
@@ -330,47 +330,46 @@ function Index() {
           <SectionHead pill="Prova e confiança" pillIcon={Star}
             title={<>Veja o que as empresas falam sobre a <span className="gradient-text">NexTalk.ai!</span></>}
             sub="Lojas que automatizaram vendas e atendimento no WhatsApp e no Instagram contam como a rotina mudou." />
-          <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-            <div className="grid gap-4 sm:grid-cols-2">
-              {testimonials.map((t, i) => (
-                <Reveal key={t.name} delay={i * 100}>
-                  <div className="group flex h-full flex-col rounded-2xl border border-border bg-background/80 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-brand">
-                    <div className="flex items-center justify-between">
-                      <Quote className="icon-pop h-6 w-6 text-accent" />
-                      <div className="flex gap-0.5 text-primary">{[...Array(5)].map((_, s) => <Star key={s} className="h-3.5 w-3.5 fill-current" />)}</div>
-                    </div>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">“{t.text}”</p>
-                    <div className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary"><TrendingUp className="h-3.5 w-3.5" /> {t.metric}</div>
-                    <div className="mt-3 flex items-center gap-2.5 border-t border-border pt-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{t.name[0]}</div>
-                      <div><p className="text-sm font-semibold">{t.name}</p><p className="text-xs text-muted-foreground">{t.role}</p></div>
-                    </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {testimonials.map((t, i) => (
+              <Reveal key={t.name} delay={i * 100}>
+                <div className="group flex h-full flex-col rounded-2xl border border-border bg-background/80 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-brand">
+                  <div className="flex items-center justify-between">
+                    <Quote className="icon-pop h-6 w-6 text-accent" />
+                    <div className="flex gap-0.5 text-primary">{[...Array(5)].map((_, s) => <Star key={s} className="h-3.5 w-3.5 fill-current" />)}</div>
                   </div>
+                  <p className="mt-3 flex-1 text-[13px] leading-relaxed text-muted-foreground">“{t.text}”</p>
+                  <div className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary"><TrendingUp className="h-3.5 w-3.5" /> {t.metric}</div>
+                  <div className="mt-3 flex items-center gap-2.5 border-t border-border pt-3">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{t.name[0]}</div>
+                    <div><p className="text-sm font-semibold">{t.name}</p><p className="text-xs text-muted-foreground">{t.role}</p></div>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+            <div className="grid gap-5 sm:grid-cols-2">
+              {prints.map((p, i) => (
+                <Reveal key={p.alt} delay={i * 120}>
+                  <figure className="overflow-hidden rounded-2xl border border-border bg-background shadow-brand">
+                    <img src={p.src} alt={p.alt} loading="lazy" style={{ objectPosition: p.pos }} className="h-[440px] w-full object-cover sm:h-[520px] lg:h-[600px]" />
+                    <figcaption className="px-3 py-2 text-center text-sm font-medium text-muted-foreground">{p.caption}</figcaption>
+                  </figure>
                 </Reveal>
               ))}
             </div>
-            <div className="flex flex-col gap-4">
-              <div className="grid grid-cols-2 gap-3">
-                {prints.map((p, i) => (
-                  <Reveal key={p.alt} delay={i * 120}>
-                    <figure className="overflow-hidden rounded-2xl border border-border bg-background shadow-brand">
-                      <img src={p.src} alt={p.alt} loading="lazy" className="h-72 w-full object-cover object-top" />
-                      <figcaption className="px-2 py-1.5 text-center text-xs font-medium text-muted-foreground">{p.caption}</figcaption>
-                    </figure>
-                  </Reveal>
+            <div className="rounded-2xl border border-border bg-background/80 p-4">
+              <Pill icon={Store}>Cases</Pill>
+              <div className="mt-3 space-y-2">
+                {cases.map((c) => (
+                  <div key={c.name} className="flex items-center gap-3">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{c.name[0]}</div>
+                    <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{c.name}</p><p className="truncate text-xs text-muted-foreground">{c.role}</p></div>
+                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">{c.store}</span>
+                  </div>
                 ))}
-              </div>
-              <div className="rounded-2xl border border-border bg-background/80 p-4">
-                <Pill icon={Store}>Cases</Pill>
-                <div className="mt-3 space-y-2">
-                  {cases.map((c) => (
-                    <div key={c.name} className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{c.name[0]}</div>
-                      <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{c.name}</p><p className="truncate text-xs text-muted-foreground">{c.role}</p></div>
-                      <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">{c.store}</span>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
