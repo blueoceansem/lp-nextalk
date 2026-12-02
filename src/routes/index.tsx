@@ -1,7 +1,9 @@
 import sensebePrint from "@/assets/sensebe.jpg.asset.json";
 import fastTennisPrint from "@/assets/fasttennis.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitDemo } from "@/lib/demo.functions";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowRight, MessageCircle, Clock, Moon, Repeat, ShoppingCart, Bot, Headphones, BellRing,
   Filter, Zap, TrendingUp, Users, Layers, Sparkles, Quote, Star, Send, CheckCircle2, Instagram, Store,
@@ -210,7 +212,37 @@ function Divider() {
 }
 
 function DemoForm() {
+  const send = useServerFn(submitDemo);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+  const pending = useRef(false);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending.current) return;
+    const fields = new FormData(event.currentTarget);
+    pending.current = true;
+    setSending(true);
+    setError(false);
+
+    try {
+      await send({ data: {
+        nome: String(fields.get("nome") ?? ""),
+        email: String(fields.get("email") ?? ""),
+        whatsapp: String(fields.get("whatsapp") ?? ""),
+        loja: String(fields.get("loja") ?? ""),
+        plataforma: String(fields.get("plataforma") ?? ""),
+      } });
+      setSent(true);
+    } catch {
+      setError(true);
+    } finally {
+      pending.current = false;
+      setSending(false);
+    }
+  }
+
   const field = "w-full rounded-xl border border-border bg-input px-4 py-3.5 outline-none transition focus:border-primary focus:bg-background focus:ring-4 focus:ring-primary/15";
   if (sent) return (
     <div className="py-12 text-center">
@@ -220,17 +252,18 @@ function DemoForm() {
     </div>
   );
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4 text-left">
-      <input required className={field} placeholder="Seu nome completo" />
-      <input required type="email" className={field} placeholder="E-mail" />
-      <input required type="tel" className={field} placeholder="WhatsApp com DDD" />
-      <input required className={field} placeholder="Nome da loja" />
-      <select required defaultValue="" className={field}>
+    <form onSubmit={handleSubmit} aria-busy={sending} className="space-y-4 text-left">
+      <input required name="nome" autoComplete="name" maxLength={120} aria-label="Seu nome completo" className={field} placeholder="Seu nome completo" />
+      <input required name="email" type="email" autoComplete="email" maxLength={254} aria-label="E-mail" className={field} placeholder="E-mail" />
+      <input required name="whatsapp" type="tel" autoComplete="tel" maxLength={40} aria-label="WhatsApp com DDD" className={field} placeholder="WhatsApp com DDD" />
+      <input required name="loja" autoComplete="organization" maxLength={120} aria-label="Nome da loja" className={field} placeholder="Nome da loja" />
+      <select required name="plataforma" aria-label="Plataforma de e-commerce" defaultValue="" className={field}>
         <option value="" disabled>Qual plataforma de e-commerce você utiliza?</option>
         {["Shopify", "Nuvemshop", "VTEX", "Tray", "WooCommerce", "Loja Integrada", "Outra"].map((o) => <option key={o}>{o}</option>)}
       </select>
-      <button type="submit" className="group flex w-full items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
-        <Send className="h-5 w-5 transition-transform group-hover:rotate-12" /> Solicite uma demonstração! <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+      {error && <p role="alert" className="text-sm text-destructive">Não foi possível enviar sua solicitação. Tente novamente.</p>}
+      <button type="submit" disabled={sending} className="disabled:opacity-60 group flex w-full items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
+        <Send className="h-5 w-5 transition-transform group-hover:rotate-12" /> {sending ? "Enviando…" : "Solicite uma demonstração!"} <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </button>
     </form>
   );
