@@ -207,8 +207,36 @@ function Divider() {
   return <div className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-primary/30 to-transparent" />;
 }
 
+const WEBHOOK_URL = "https://hook.us1.make.com/fb1w5p4r9vgxqim4c5mc9mff9yxopac1";
+
 function DemoForm() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState(false);
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending) return;
+    setSending(true);
+    setError(false);
+    const fd = new FormData(e.currentTarget);
+    const qs = new URLSearchParams(window.location.search);
+    const payload: Record<string, string> = {};
+    for (const k of ["nome", "email", "whatsapp", "loja", "plataforma"]) payload[k] = String(fd.get(k) ?? "").trim();
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) payload[k] = qs.get(k) ?? "";
+    try {
+      const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setSent(true);
+      const w = window as unknown as { fbq?: (...a: unknown[]) => void; dataLayer?: unknown[] };
+      if (w.fbq) w.fbq("track", "Lead");
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: "generate_lead" });
+    } catch {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
+  }
   const field = "w-full rounded-xl border border-border bg-input px-4 py-3.5 outline-none transition focus:border-primary focus:bg-background focus:ring-4 focus:ring-primary/15";
   if (sent) return (
     <div className="py-12 text-center">
@@ -218,16 +246,17 @@ function DemoForm() {
     </div>
   );
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4 text-left">
-      <input required className={field} placeholder="Seu nome completo" />
-      <input required type="email" className={field} placeholder="E-mail" />
-      <input required type="tel" className={field} placeholder="WhatsApp com DDD" />
-      <input required className={field} placeholder="Nome da loja" />
-      <select required defaultValue="" className={field}>
+    <form onSubmit={handleSubmit} className="space-y-4 text-left">
+      <input required name="nome" className={field} placeholder="Seu nome completo" />
+      <input required name="email" type="email" className={field} placeholder="E-mail" />
+      <input required name="whatsapp" type="tel" className={field} placeholder="WhatsApp com DDD" />
+      <input required name="loja" className={field} placeholder="Nome da loja" />
+      <select required name="plataforma" defaultValue="" className={field}>
         <option value="" disabled>Qual plataforma de e-commerce você utiliza?</option>
         {["Shopify", "Nuvemshop", "VTEX", "Tray", "WooCommerce", "Loja Integrada", "Outra"].map((o) => <option key={o}>{o}</option>)}
       </select>
-      <button type="submit" className="group flex w-full items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
+      {error && <p role="alert" className="text-center text-sm font-medium text-destructive">Não foi possível enviar, tente novamente</p>}
+      <button type="submit" disabled={sending} className="group flex w-full disabled:opacity-70 items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
         <Send className="h-5 w-5 transition-transform group-hover:rotate-12" /> Solicite uma demonstração! <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
       </button>
     </form>
