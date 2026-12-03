@@ -107,8 +107,6 @@ const benefits = [
 ];
 
 const testimonials = [
-  { name: "Camila Ribeiro", role: "Fundadora, Ateliê Flor de Lis", metric: "Atendimento 24h sem equipe extra", text: "Antes eu passava a noite respondendo frete e tamanho no WhatsApp. Hoje o agente resolve tudo, monta o carrinho e manda o link de checkout. Acordo com pedidos feitos de madrugada." },
-  { name: "Rafael Monteiro", role: "Diretor de e-commerce, Urban Step", metric: "Mais conversas viram pedidos", text: "O lembrete de carrinho abandonado no WhatsApp trouxe de volta vendas que a gente simplesmente perdia. E o follow-up automático mantém o funil organizado sem ninguém precisar lembrar." },
   { name: "João", role: "Gerente, CBD Com Receita", metric: "Da consulta à compra, sem fila", text: "Todo cliente que chega é atendido pelos agentes de IA da NexTalk.ai, do primeiro contato à compra. Quem ainda não tem receita sai com a consulta médica agendada. Quem já tem manda a receita, o agente lê, oferece os produtos certos e fecha a venda ali mesmo, no WhatsApp." },
   { name: "Leandro", role: "Dono, Fast Tennis Praia Grande", metric: "Da dúvida à matrícula, sem reserva duplicada", text: "A NexTalk.ai virou a recepção da Fast Tennis. O agente tira dúvidas e qualifica cada lead, agenda aula experimental e personal com os horários reais e aluga quadra direto na agenda, sem reserva duplicada. Lembra o aluno na véspera, cuida da cobrança com educação e leva cada lead até a matrícula. Eu acompanho tudo pelos alertas e pelo resumo do dia no WhatsApp." },
 ];
@@ -330,7 +328,7 @@ function Index() {
           <SectionHead pill="Prova e confiança" pillIcon={Star}
             title={<>Veja o que as empresas falam sobre a <span className="gradient-text">NexTalk.ai!</span></>}
             sub="Lojas que automatizaram vendas e atendimento no WhatsApp e no Instagram contam como a rotina mudou." />
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={i * 100}>
                 <div className="group flex h-full flex-col rounded-2xl border border-border bg-background/80 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-brand">
