@@ -322,7 +322,7 @@ function Index() {
               <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl xl:text-[3.4rem]">
                 {headline}
                 {headline === headlines.default && (
-                  <>{" "}<span className="underline decoration-primary">é a nossa equipe</span>.</>
+                  <>{" "}<span className="text-primary">é a nossa equipe</span>.</>
                 )}
               </h1>
             </Reveal>
