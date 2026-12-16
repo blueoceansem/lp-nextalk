@@ -291,7 +291,7 @@ function DemoForm() {
 }
 
 const headlines = {
-  default: "Sua loja atende e vende no WhatsApp sozinha. E quem configura tudo é a nossa equipe.",
+  default: "Sua loja atende e vende no WhatsApp sozinha. E quem configura tudo",
   horario: "Seu cliente chama às 23h. Sua loja responde, monta o carrinho e fecha a venda.",
   chatbot: "Já testou chatbot e não funcionou? Aqui você não monta fluxo nenhum. A gente configura para você.",
 };
@@ -321,6 +321,9 @@ function Index() {
             <Reveal delay={100}>
               <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl xl:text-[3.4rem]">
                 {headline}
+                {headline === headlines.default && (
+                  <>{" "}<span className="underline decoration-primary">é a nossa equipe</span>.</>
+                )}
               </h1>
             </Reveal>
             <Reveal delay={200}>
