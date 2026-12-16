@@ -1,17 +1,15 @@
-import sensebePrint from "@/assets/sensebe.jpg.asset.json";
-import fastTennisPrint from "@/assets/fasttennis.jpg.asset.json";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight, MessageCircle, Clock, Moon, Repeat, ShoppingCart, Bot, Headphones, BellRing,
-  Filter, Zap, TrendingUp, Users, Layers, Sparkles, Quote, Star, Send, CheckCircle2, Instagram, Store,
+  Filter, Zap, TrendingUp, Sparkles, Quote, Star, Send, CheckCircle2, Instagram, Store,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "NexTalk.ai — Vendas e atendimento com IA no WhatsApp e Instagram" },
-      { name: "description", content: "Agentes de IA que vendem e atendem 24h no WhatsApp e Instagram da sua loja Shopify." },
+      { name: "description", content: "Agente de IA para e-commerce que atende e vende no WhatsApp e Instagram. A equipe da NexTalk.ai configura tudo para sua loja." },
       { property: "og:title", content: "NexTalk.ai — Vendas e atendimento com IA" },
       { property: "og:description", content: "Automatize vendas e atendimento da sua loja no WhatsApp e Instagram, 24 horas por dia." },
       { property: "og:type", content: "website" },
@@ -88,32 +86,44 @@ function FeatureCard({ icon: Icon, title, text, i, tone }: { icon: typeof Sparkl
 const tones = ["bg-brand text-primary-foreground", "bg-brand text-primary-foreground", "bg-brand text-primary-foreground", "bg-brand text-primary-foreground"];
 
 const problems = [
-  { icon: Clock, title: "Resposta que demora, venda que esfria", text: "O cliente pergunta sobre um produto e espera. Se a resposta chega horas depois, o interesse já passou." },
-  { icon: Moon, title: "Atendimento com hora para acabar", text: "Dúvidas à noite e no fim de semana ficam sem resposta, justamente quando muita gente está navegando e comprando." },
-  { icon: Repeat, title: "Perguntas repetidas lotam o dia", text: "Frete, tamanho, prazo, troca e “cadê meu pedido?”. Você ou sua equipe passam o dia respondendo o mesmo, em vez de cuidar da operação e do crescimento da loja." },
-  { icon: ShoppingCart, title: "Conversas que não viram pedido", text: "O cliente pede informação, monta o carrinho e some. Na correria, ninguém retoma o contato, e a venda fica para trás." },
+  { icon: Repeat, title: "Perguntas repetidas", text: "Frete, tamanho, troca e “cadê meu pedido?”. Sua equipe responde às mesmas dúvidas o dia inteiro." },
+  { icon: Moon, title: "Vendas fora do horário", text: "À noite e no fim de semana, clientes continuam comprando. Quando ninguém responde, o pedido pode escapar." },
+  { icon: Clock, title: "O cliente compra de quem responde primeiro", text: "Quando a resposta demora, o cliente encontra o produto em outra loja." },
+  { icon: Bot, title: "Chatbot difícil de configurar", text: "Montar fluxos, escrever prompts e corrigir respostas consome o tempo da sua equipe." },
 ];
+
+const setupSteps = [
+  { icon: MessageCircle, title: "Conversa de 30 minutos", text: "Entendemos sua loja, seus canais e as perguntas mais frequentes dos seus clientes." },
+  { icon: Bot, title: "Configuramos para você", text: "Conectamos catálogo, estoque, frete e pedidos. A equipe configura o agente com as políticas da sua loja." },
+  { icon: CheckCircle2, title: "Teste com clientes reais", text: "Veja o agente atendendo no número da sua loja e avalie o fluxo na prática." },
+];
+
 const solutions = [
-  { icon: Bot, title: "Venda completa na conversa", text: "O agente encontra o produto pelo que o cliente descreve, tira dúvidas, ajuda a escolher cor e tamanho, monta o carrinho, calcula o frete e envia o link de checkout." },
-  { icon: Headphones, title: "Atendimento e pós-venda automáticos", text: "Rastreio, trocas, devoluções e políticas da loja respondidos na hora, com verificação de identidade antes de mostrar dados do pedido." },
-  { icon: BellRing, title: "Avisos proativos no WhatsApp", text: "O cliente recebe o status do pedido a cada etapa, e quem deixou produtos no carrinho recebe um lembrete para concluir a compra." },
-  { icon: Filter, title: "Funil de vendas organizado", text: "Cada conversa é acompanhada do primeiro contato até a compra, com follow-up automático para quem parou de responder." },
+  { icon: Bot, title: "Vende na conversa", text: "Encontra produtos, ajuda a escolher cor e tamanho, monta o carrinho e envia o link de checkout." },
+  { icon: Headphones, title: "Resolve o pós-venda", text: "Responde a dúvidas sobre rastreio, trocas e devoluções com os dados e as políticas da loja." },
+  { icon: BellRing, title: "Recupera vendas", text: "Retoma carrinhos abandonados e ajuda a levar campanhas no WhatsApp até a compra." },
+  { icon: Filter, title: "Passa para um humano com contexto", text: "Quando o caso precisa da equipe, o agente encaminha a conversa com o histórico pronto." },
 ];
-const benefits = [
-  { icon: Zap, title: "Resposta imediata, a qualquer hora", text: "Seus clientes são atendidos em segundos, de dia, de noite e no fim de semana, sem fila." },
-  { icon: TrendingUp, title: "Mais conversas viram pedidos", text: "O atendimento já conduz o cliente até o checkout, em vez de só responder perguntas." },
-  { icon: Users, title: "Menos trabalho repetitivo para a equipe", text: "Os agentes resolvem as dúvidas do dia a dia. Quando um caso precisa de uma pessoa, a conversa é transferida com o contexto pronto." },
-  { icon: Layers, title: "Um só atendimento em todos os canais", text: "WhatsApp e Instagram com a mesma inteligência e o mesmo histórico do cliente." },
+
+const comparison = [
+  ["Configuração", "Você monta fluxos e escreve prompts", "Nossa equipe configura para você"],
+  ["E-commerce", "Respostas genéricas", "Fluxos de variante, carrinho, checkout, rastreio e troca"],
+  ["Cobrança", "Créditos de IA conforme o uso", "Por contato atendido, sem crédito de IA"],
+  ["Suporte", "Tickets e documentação", "Equipe dedicada ao ajuste fino"],
+  ["Sua marca", "Pode levar o cliente para fora da loja", "Atende no seu número e no seu checkout"],
+];
+
+const faq = [
+  ["Preciso programar ou montar fluxos?", "Nossa equipe configura o agente com os dados da sua loja e faz o ajuste fino."],
+  ["Funciona com a minha plataforma?", "A integração com Shopify é completa. Se você usa Nuvemshop, VTEX ou outra plataforma, avaliamos a integração na conversa."],
+  ["Quais canais posso conectar?", "A NexTalk.ai atende no WhatsApp e no Instagram. Na demonstração, avaliamos os canais que sua loja usa."],
+  ["E se a IA não souber responder?", "O agente encaminha a conversa para uma pessoa da equipe com o contexto pronto."],
+  ["Como é a cobrança?", "A cobrança é por contato atendido no mês, sem créditos de IA."],
+  ["Quanto tempo leva para ficar no ar?", "A equipe alinha o prazo com você após entender os canais, os dados e as políticas da sua loja."],
 ];
 
 const testimonials = [
   { name: "João", role: "Gerente, CBD Com Receita", metric: "Da consulta à compra, sem fila", text: "Todo cliente que chega é atendido pelos agentes de IA da NexTalk.ai, do primeiro contato à compra. Quem ainda não tem receita sai com a consulta médica agendada. Quem já tem manda a receita, o agente lê, oferece os produtos certos e fecha a venda ali mesmo, no WhatsApp." },
-  { name: "Leandro", role: "Dono, Fast Tennis Praia Grande", metric: "Da dúvida à matrícula, sem reserva duplicada", text: "A NexTalk.ai virou a recepção da Fast Tennis. O agente tira dúvidas e qualifica cada lead, agenda aula experimental e personal com os horários reais e aluga quadra direto na agenda, sem reserva duplicada. Lembra o aluno na véspera, cuida da cobrança com educação e leva cada lead até a matrícula. Eu acompanho tudo pelos alertas e pelo resumo do dia no WhatsApp." },
-];
-
-const prints = [
-  { src: sensebePrint.url, alt: "Conversa de venda no WhatsApp da SenseBe Natural", caption: "SenseBe · WhatsApp", pos: "center 12%" },
-  { src: fastTennisPrint.url, alt: "Respostas automáticas no Instagram da Fast Tennis", caption: "Fast Tennis · Instagram", pos: "center 58%" },
 ];
 
 const cases = [
@@ -154,9 +164,7 @@ function ChatMock() {
           <div className="max-w-[80%] self-start rounded-2xl rounded-bl-sm bg-muted px-4 py-2">Tem o vestido azul no M?</div>
           <div className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-brand px-4 py-2 text-primary-foreground">Tem sim! 💙 Restam 3 unidades. Já adicionei ao seu carrinho. Frete para seu CEP: R$ 14,90.</div>
           <div className="flex max-w-[85%] items-center gap-2 self-end rounded-2xl rounded-br-sm bg-secondary px-4 py-2 text-secondary-foreground"><CheckCircle2 className="h-4 w-4" /> Link de checkout enviado</div>
-          <div className="flex gap-1 self-start rounded-2xl bg-muted px-4 py-3">
-            {[0, 1, 2].map((d) => <span key={d} className="animate-typing h-2 w-2 rounded-full bg-muted-foreground" style={{ animationDelay: `${d * 0.2}s` }} />)}
-          </div>
+          <div className="max-w-[85%] self-end rounded-2xl rounded-br-sm bg-muted px-4 py-2">Pedido pago</div>
         </div>
       </div>
       <div className="animate-float absolute -left-6 -top-6 hidden items-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold shadow-brand md:flex"><Zap className="h-4 w-4 text-primary" /> 24h por dia</div>
@@ -171,6 +179,7 @@ function PhoneMock() {
     [true, "Tem sim! Restam 3 unidades. Já adicionei ao seu carrinho. Frete para seu CEP: R$ 14,90 🚚"],
     [false, "Perfeito, pode fechar!"],
     [true, "Pronto! Aqui está seu link de checkout ✅"],
+    [true, "Pedido pago. Vamos avisar você quando ele sair para entrega."],
   ];
   return (
     <div className="relative mx-auto w-full max-w-[320px]">
@@ -182,7 +191,7 @@ function PhoneMock() {
           <div><p className="text-sm font-semibold text-primary-foreground">NexTalk.ai</p><p className="flex items-center gap-1 text-xs text-whatsapp"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-whatsapp" />online agora</p></div>
         </div>
         <div className="space-y-3 rounded-b-[2.3rem] bg-ink px-4 pb-6 pt-4 text-xs text-primary-foreground">
-          <div className="mx-auto w-fit rounded-md border border-primary/40 bg-primary/15 px-3 py-1 text-lilac">🛒 Carrinho abandonado detectado</div>
+          <div className="mx-auto w-fit rounded-md border border-primary/40 bg-primary/15 px-3 py-1 text-lilac">Resolvido sem humano</div>
           {msgs.map(([bot, m], i) => (
             <div key={i} className={`max-w-[82%] rounded-2xl px-3 py-2 leading-relaxed ${bot ? "rounded-bl-sm bg-ink-2" : "ml-auto rounded-br-sm bg-secondary"}`}>{m}</div>
           ))}
@@ -221,8 +230,10 @@ function DemoForm() {
     const fd = new FormData(e.currentTarget);
     const qs = new URLSearchParams(window.location.search);
     const payload: Record<string, string> = {};
-    for (const k of ["nome", "email", "whatsapp", "loja", "plataforma", "faturamento"]) payload[k] = String(fd.get(k) ?? "").trim();
-    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) payload[k] = qs.get(k) ?? "";
+    for (const k of ["nome", "email", "whatsapp", "loja", "plataforma", "faturamento", "conversas_por_dia"]) payload[k] = String(fd.get(k) ?? "").trim();
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid"]) payload[k] = qs.get(k) ?? "";
+    const qualificado = payload.conversas_por_dia !== "Até 15";
+    payload.lead_qualificado = String(qualificado);
     try {
       const res = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -231,6 +242,7 @@ function DemoForm() {
       if (w.fbq) w.fbq("track", "Lead");
       w.dataLayer = w.dataLayer || [];
       w.dataLayer.push({ event: "generate_lead" });
+      if (qualificado) w.dataLayer.push({ event: "qualify_lead" });
     } catch {
       setError(true);
     } finally {
@@ -263,6 +275,13 @@ function DemoForm() {
         <option>R$ 50 a 200 mil</option>
         <option>Acima de R$ 200 mil</option>
       </select>
+      <label className="block text-sm font-semibold" htmlFor="conversas-por-dia">
+        Quantas conversas sua loja recebe por dia (WhatsApp + Instagram)?
+      </label>
+      <select id="conversas-por-dia" required name="conversas_por_dia" defaultValue="" className={field}>
+        <option value="" disabled>Selecione uma faixa</option>
+        {["Até 15", "15 a 50", "50 a 150", "mais de 150"].map((range) => <option key={range}>{range}</option>)}
+      </select>
       {error && <p role="alert" className="text-center text-sm font-medium text-destructive">Não foi possível enviar, tente novamente</p>}
       <button type="submit" disabled={sending} className="group flex w-full disabled:opacity-70 items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-secondary-foreground shadow-brand transition-all hover:-translate-y-0.5 hover:bg-secondary/90">
         <Send className="h-5 w-5 transition-transform group-hover:rotate-12" /> Solicite uma demonstração! <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -271,18 +290,25 @@ function DemoForm() {
   );
 }
 
+const headlines = {
+  default: "Sua loja atende e vende no WhatsApp sozinha. E quem configura tudo é a nossa equipe.",
+  horario: "Seu cliente chama às 23h. Sua loja responde, monta o carrinho e fecha a venda.",
+  chatbot: "Já testou chatbot e não funcionou? Aqui você não monta fluxo nenhum. A gente configura para você.",
+};
+
 function Index() {
+  const [headline, setHeadline] = useState(headlines.default);
+  useEffect(() => {
+    const variant = new URLSearchParams(window.location.search).get("h");
+    if (variant === "horario" || variant === "chatbot") setHeadline(headlines[variant]);
+  }, []);
+
   return (
     <div id="top" className="min-h-screen bg-background font-sans text-foreground">
       <header className="sticky top-0 z-50 border-b border-transparent bg-background/70 backdrop-blur-md">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
           <Logo />
-          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-            <a href="#problema" className="transition hover:text-primary">Problema</a>
-            <a href="#solucao" className="transition hover:text-primary">Solução</a>
-            <a href="#beneficios" className="transition hover:text-primary">Benefícios</a>
-            <a href="#demo" className="rounded-full bg-brand px-5 py-2.5 text-primary-foreground shadow-brand transition hover:-translate-y-0.5">Demonstração</a>
-          </nav>
+          <a href="#demo" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-brand">Demonstração</a>
         </div>
       </header>
 
@@ -291,34 +317,46 @@ function Index() {
         <Blobs />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
           <div>
-            <Reveal><Pill icon={Sparkles}>Agentes de IA · E-commerce · WhatsApp</Pill></Reveal>
+            <Reveal><Pill icon={Sparkles}>Para lojas com mais de 15 conversas por dia</Pill></Reveal>
             <Reveal delay={100}>
               <h1 className="mt-8 text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] md:text-5xl xl:text-[3.4rem]">
-                Automatize as vendas e o atendimento da sua loja no <span className="text-primary">WhatsApp e no Instagram</span>, 24 horas por dia.
+                {headline}
               </h1>
             </Reveal>
             <Reveal delay={200}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-                Os agentes de IA da NexTalk.ai conversam com seus clientes, apresentam produtos, montam o carrinho, fecham a venda e resolvem o pós-venda. Tudo conectado à sua loja Shopify.
+                O agente de IA da NexTalk.ai tira dúvidas de produto, monta o carrinho, envia o checkout e responde sobre rastreio e troca. Atua 24h no WhatsApp e no Instagram, conectado ao catálogo e aos pedidos da sua loja.
               </p>
             </Reveal>
             <Reveal delay={300} className="mt-10 flex flex-col items-start gap-5">
-              <CTA />
-              <p className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-whatsapp" /> Fluxos prontos. Sem projeto de tecnologia.</p>
+              <CTA label="Quero ver o agente na minha loja" />
+              <p className="flex items-center gap-2 text-sm text-muted-foreground"><CheckCircle2 className="h-4 w-4 text-whatsapp" /> Demonstração de 30 min · configuração por nossa conta · sem compromisso</p>
             </Reveal>
           </div>
           <Reveal delay={300}><PhoneMock /></Reveal>
         </div>
       </section>
 
+      <div className="border-y border-border bg-card px-6 py-6 text-center">
+        <p className="font-semibold">WhatsApp · Instagram · Integração completa com Shopify</p>
+      </div>
+
       {/* PROBLEMA */}
       <section id="problema" className="relative bg-card px-6 py-28"><div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
         <div className="relative mx-auto max-w-7xl">
           <SectionHead pill="O problema" pillIcon={Clock}
-            title={<>Seus clientes chamam no WhatsApp e no Instagram. <span className="gradient-text">Quem está respondendo?</span></>}
-            sub="Cada mensagem é uma venda em andamento. Quando a resposta demora ou não vem, o cliente compra em outro lugar." />
+            title="Sua equipe passa o dia respondendo a mesma coisa. E a venda escapa nas horas em que ninguém responde." />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {problems.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i] ?? ""} />)}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-7xl">
+          <SectionHead pill="Configuração" pillIcon={Zap} title="Como funciona" />
+          <div className="grid gap-6 md:grid-cols-3">
+            {setupSteps.map((step, i) => <FeatureCard key={step.title} {...step} i={i} tone={tones[i]} />)}
           </div>
         </div>
       </section>
@@ -328,44 +366,61 @@ function Index() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-primary/10 via-secondary/10 to-accent/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl">
           <SectionHead pill="A solução" pillIcon={Bot}
-            title={<>Agentes de IA que <span className="gradient-text">vendem e atendem</span> pelo WhatsApp e Instagram da sua loja.</>}
-            sub="Conecte sua loja Shopify e ative os fluxos prontos. A NexTalk.ai atende cada cliente com os dados reais da loja: catálogo, estoque, frete e pedidos." />
+            title="O que o agente faz"
+            sub="Conecte sua loja com a integração completa da Shopify. O agente atende com os dados reais de catálogo, estoque, frete e pedidos." />
           <div className="grid gap-6 md:grid-cols-2">
             {solutions.map((p, i) => <FeatureCard key={p.title} {...p} i={i} tone={tones[i] ?? ""} />)}
           </div>
         </div>
       </section>
 
-      {/* BENEFÍCIOS - gradient band */}
-      <section id="beneficios" className="relative overflow-hidden bg-brand-3 px-6 py-28 text-primary-foreground"><div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[800px] -translate-x-1/2 rounded-full bg-accent/30 blur-3xl" />
-        <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_1px_1px,var(--primary-foreground)_1px,transparent_0)] [background-size:28px_28px]" />
-        <div className="relative mx-auto max-w-7xl">
-          <Reveal className="mx-auto mb-16 max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-4 py-1.5 text-sm font-medium"><TrendingUp className="h-4 w-4 animate-pulse" /> Benefícios</span>
-            <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">Sua loja vende e atende o tempo todo, sem depender do dono.</h2>
-            <p className="mt-6 text-lg opacity-90">Com vendas e atendimento automatizados no WhatsApp e no Instagram, cada cliente recebe resposta na hora e sua equipe ganha tempo para o que importa.</p>
-          </Reveal>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((b, i) => (
-              <Reveal key={b.title} delay={i * 120}>
-                <div className="group h-full rounded-3xl border border-primary-foreground/10 bg-primary-foreground/5 p-8 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-primary-foreground/15">
-                  <div className="icon-pop mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-brand text-primary-foreground"><b.icon className="h-7 w-7" /></div>
-                  <h3 className="mb-3 text-xl font-semibold">{b.title}</h3>
-                  <p className="leading-relaxed opacity-90">{b.text}</p>
-                </div>
-              </Reveal>
-            ))}
+      <section id="beneficios" className="bg-card px-6 py-20">
+        <div className="mx-auto max-w-5xl">
+          <SectionHead pill="Comparativo" pillIcon={TrendingUp} title="Chatbot genérico × NexTalk.ai" />
+          <div className="overflow-x-auto rounded-2xl border border-border">
+            <table className="w-full min-w-[32rem] text-left text-sm">
+              <thead className="bg-primary/10">
+                <tr><th className="p-4" scope="col">Critério</th><th className="p-4" scope="col">Chatbot genérico</th><th className="p-4" scope="col">NexTalk.ai</th></tr>
+              </thead>
+              <tbody>
+                {comparison.map(([label, generic, nextalk]) => (
+                  <tr key={label} className="border-t border-border">
+                    <th className="p-4 font-semibold" scope="row">{label}</th>
+                    <td className="p-4 text-muted-foreground">{generic}</td>
+                    <td className="p-4">{nextalk}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
+      </section>
+
+      <section className="px-6 py-20">
+        <SectionHead pill="Demonstração" pillIcon={MessageCircle} title="Do produto ao checkout na mesma conversa" />
+        <ChatMock />
       </section>
 
       {/* PROVA */}
       <section className="bg-card px-6 py-16 md:py-20">
         <div className="mx-auto max-w-7xl">
           <SectionHead pill="Prova e confiança" pillIcon={Star}
-            title={<>Veja o que as empresas falam sobre a <span className="gradient-text">NexTalk.ai!</span></>}
-            sub="Lojas que automatizaram vendas e atendimento no WhatsApp e no Instagram contam como a rotina mudou." />
-          <div className="grid gap-4 sm:grid-cols-2">
+            title={<>Lojas Shopify que usam a <span className="gradient-text">NexTalk.ai!</span></>}
+            sub="Conheça quem usa a NexTalk.ai para atender e vender na loja." />
+          <div className="rounded-2xl border border-border bg-background/80 p-4">
+            <Pill icon={Store}>Cases</Pill>
+            <div className="mt-3 space-y-2">
+              {cases.map((c) => (
+                <div key={c.name} className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{c.name[0]}</div>
+                  <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{c.name}</p><p className="truncate text-xs text-muted-foreground">{c.role}</p></div>
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">{c.store}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-6">
+            <p className="mb-3 font-semibold">Fluxo sob medida</p>
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={i * 100}>
                 <div className="group flex h-full flex-col rounded-2xl border border-border bg-background/80 p-5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30 hover:shadow-brand">
@@ -384,34 +439,24 @@ function Index() {
             ))}
           </div>
 
-          <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
-            <div className="grid gap-5 sm:grid-cols-2">
-              {prints.map((p, i) => (
-                <Reveal key={p.alt} delay={i * 120}>
-                  <figure className="overflow-hidden rounded-2xl border border-border bg-background shadow-brand">
-                    <img src={p.src} alt={p.alt} loading="lazy" style={{ objectPosition: p.pos }} className="h-[440px] w-full object-cover sm:h-[520px] lg:h-[600px]" />
-                    <figcaption className="px-3 py-2 text-center text-sm font-medium text-muted-foreground">{p.caption}</figcaption>
-                  </figure>
-                </Reveal>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-border bg-background/80 p-4">
-              <Pill icon={Store}>Cases</Pill>
-              <div className="mt-3 space-y-2">
-                {cases.map((c) => (
-                  <div key={c.name} className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-primary-foreground">{c.name[0]}</div>
-                    <div className="min-w-0 flex-1"><p className="text-sm font-semibold">{c.name}</p><p className="truncate text-xs text-muted-foreground">{c.role}</p></div>
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">{c.store}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <Divider />
+
+      <section className="px-6 py-20">
+        <div className="mx-auto max-w-3xl">
+          <SectionHead pill="Perguntas frequentes" pillIcon={MessageCircle} title="Antes de solicitar uma demonstração" />
+          <div className="space-y-3">
+            {faq.map(([question, answer]) => (
+              <details key={question} className="rounded-2xl border border-border bg-card p-5">
+                <summary className="cursor-pointer font-semibold">{question}</summary>
+                <p className="mt-3 text-muted-foreground">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* FORM */}
       <section id="demo" className="relative overflow-hidden px-6 py-28">
@@ -419,7 +464,7 @@ function Index() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <Pill icon={Send}>Demonstração</Pill>
-            <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">Preencha os dados abaixo e veja a <span className="gradient-text">NexTalk.ai na prática!</span></h2>
+            <h2 className="mt-6 text-3xl font-extrabold leading-[1.08] tracking-[-0.03em] md:text-5xl">Veja o agente atendendo os clientes da sua loja</h2>
             <div className="mt-10 flex items-center gap-4">
               <img src="/favicon.svg" alt="" width={56} height={56} className="animate-float" />
               <div className="flex gap-3">
